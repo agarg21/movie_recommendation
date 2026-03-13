@@ -26,16 +26,24 @@ class WatchedMovie:
 
 def _is_tv_episode(title: str) -> bool:
     """Return True if the title looks like a TV episode rather than a movie."""
-    patterns = [
-        r": Season \d+",
-        r": Series \d+",
-        r": Episode \d+",
-        r"Season \d+:",
-        r"S\d+E\d+",
-        r": Chapter \d+",
-        r'": "',           # Netflix format: Show: Season 1: "Episode Name"
+    # Two or more ': ' in a title almost always means Show: Season/Series: Episode
+    if title.count(": ") >= 2:
+        return True
+
+    # Explicit TV structural keywords anywhere in the title
+    tv_keywords = [
+        r"\bSeason \d+",
+        r"\bSeries \d+",
+        r"\bEpisode \d+",
+        r"\bS\d+E\d+",
+        r"\bChapter (One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|\d+)",
+        r"\bPart (1|2|3|4|5|6|7|8|9|I|II|III|IV|V)\b",
+        r"Limited Series",
+        r"Mini[- ]?Series",
+        r": Volume \d+",
+        r": Vol\. \d+",
     ]
-    return any(re.search(p, title, re.IGNORECASE) for p in patterns)
+    return any(re.search(p, title, re.IGNORECASE) for p in tv_keywords)
 
 
 def parse_netflix_csv(content: str) -> list[WatchedMovie]:

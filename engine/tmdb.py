@@ -183,16 +183,21 @@ class TMDBClient:
         self,
         page: int = 1,
         min_vote_count: int = 300,
+        language: str | None = None,
     ) -> list[int]:
         """
         Fetch a page of popular movies from TMDB Discover.
         Returns list of TMDB IDs.
+        language: ISO 639-1 code e.g. 'hi' for Hindi, 'en' for English.
+                  None means all languages.
         """
-        params = {
+        params: dict = {
             "sort_by": "popularity.desc",
             "page": page,
             "vote_count.gte": min_vote_count,
             "include_adult": False,
         }
+        if language:
+            params["with_original_language"] = language
         data = await self._get("/discover/movie", **params)
         return [m["id"] for m in data.get("results", [])]
