@@ -12,25 +12,25 @@
 Goal: Full recommendation pipeline working end-to-end on local machine.
 
 ### Setup
-- [ ] `pyproject.toml` with dependencies
-- [ ] `.env.example` with required API keys
-- [ ] `README.md` with setup instructions
+- [x] `pyproject.toml` with dependencies
+- [x] `.env.example` with required API keys
+- [x] `README.md` with setup instructions
 
 ### Engine
-- [ ] `engine/parser.py` — Netflix CSV parser
-- [ ] `engine/parser.py` — Amazon Prime CSV parser
-- [ ] `engine/tmdb.py` — fetch metadata by title (title → TMDB match → genres, plot, keywords)
-- [ ] `engine/embedder.py` — text blob → vector (sentence-transformers)
-- [ ] `engine/indexer.py` — FAISS index build + query
-- [ ] `engine/clusterer.py` — KMeans on watch history vectors
-- [ ] `engine/recommender.py` — full pipeline orchestration
+- [x] `engine/parser.py` — Netflix CSV parser
+- [x] `engine/parser.py` — Amazon Prime CSV parser
+- [x] `engine/tmdb.py` — fetch metadata by title (title → TMDB match → genres, plot, keywords)
+- [x] `engine/embedder.py` — text blob → vector (sentence-transformers all-MiniLM-L6-v2)
+- [x] `engine/indexer.py` — FAISS IndexFlatIP build + query
+- [x] `engine/clusterer.py` — KMeans on watch history vectors, distinct cluster labeling
+- [x] `engine/recommender.py` — full pipeline orchestration + unexplored genre detection
 
 ### Scripts
-- [ ] `scripts/build_index.py` — build FAISS index for 15k movies, save to `data/`
+- [x] `scripts/build_index.py` — builds FAISS index (5986 movies), saves to `data/`
 
 ### Testing
-- [ ] Manual test with `NetflixViewingHistory.csv`
-- [ ] Verify recommendations are sensible for known taste profile
+- [x] Manual test with `NetflixViewingHistory.csv` (854 movies resolved, 5 clusters)
+- [x] Verified recommendations: Hacksaw Ridge, 1917, Bahubali, Amaran, Marriage Story
 
 ---
 
@@ -38,10 +38,10 @@ Goal: Full recommendation pipeline working end-to-end on local machine.
 
 Goal: Hosted API accessible via HTTPS.
 
-- [ ] `api/models.py` — Pydantic schemas
-- [ ] `api/main.py` — FastAPI app with `/recommend` and `/health`
-- [ ] Load FAISS index at startup (not per request)
-- [ ] Validate OpenAPI spec looks clean
+- [x] `api/models.py` — Pydantic schemas
+- [x] `api/main.py` — FastAPI app with `/recommend`, `/recommend/csv`, `/health`
+- [x] Load FAISS index at startup (not per request)
+- [x] Validated OpenAPI spec at `/docs`
 - [ ] Deploy to Railway
 - [ ] Test live endpoint with curl
 - [ ] Document the deployed URL in README

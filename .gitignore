@@ -8,5 +8,5 @@ dist/
 .DS_Store
 *.faiss
 data/movie_index/*.json
-# Keep the index structure but not the large binary files
-# (build locally with scripts/build_index.py)
+# Index binary files — build locally with scripts/build_index.py
+data/movie_index/partial_metadata.json
